@@ -44,12 +44,25 @@ function t(enText: string): string {
 	return enText
 }
 
+type PlaceholderCount<S extends string, Acc extends unknown[] = []> =
+	string extends S
+		? number
+		: S extends `${string}{${number}}${infer Rest}`
+			? PlaceholderCount<Rest, [...Acc, unknown]>
+			: Acc['length']
+
+type SameLength<A extends number, B extends number> =
+	[A] extends [B] ? [B] extends [A] ? true : false : false
+
 /**
  * Translation helper for texts that contain dynamic parts
  * "{0}", "{1}", ... are replaced with the corresponding value of values
  * e.g. tFormat("Resize row to {0}px", 106)
  */
-function tFormat(enText: string, ...values: (string | number)[]): string {
+function tFormat<const S extends string, Values extends (string | number)[]>(
+	enText: S & (SameLength<PlaceholderCount<S>, Values['length']> extends true ? unknown : never),
+	...values: Values
+): string {
 	let text = t(enText)
 	for (let i = 0; i < values.length; i++) {
 		text = text.replace(`{${i}}`, String(values[i]))
