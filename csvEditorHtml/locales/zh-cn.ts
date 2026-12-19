@@ -69,7 +69,15 @@ const zhCnTranslation: Record<string, string> = {
 
 	//--- table actions
 	"Add row": "添加行",
+	"Insert row above current row [ctrl+shift+alt+up, ctrl+shift+ins]":
+		"在当前行上方插入行 [ctrl+shift+alt+up, ctrl+shift+ins]",
+	"Insert row below current row [ctrl+shift+alt+down, ctrl+ins]":
+		"在当前行下方插入行 [ctrl+shift+alt+down, ctrl+ins]",
 	"Add column": "添加列",
+	"Insert column left to current column [ctrl+shift+alt+left]":
+		"在当前列左侧插入列 [ctrl+shift+alt+left]",
+	"Insert column right to current column [ctrl+shift+alt+right]":
+		"在当前列右侧插入列 [ctrl+shift+alt+right]",
 	"Apply changes to file and save": "应用更改并保存",
     	"Applies the csv content back to the source file and saves the source file (if something changed) [ctrl+s/cmd+s]": "将 CSV 内容应用回源文件并保存源文件（如果有更改）[ctrl+s/cmd+s]",
 	"Apply changes to file": "应用更改到文件",
@@ -157,7 +165,7 @@ const zhCnTranslation: Record<string, string> = {
 	//--- modals
 	Reset: "重置",
 	Cancel: "取消",
-	Reload: "重新加载",
+	Reload: "重载",
 	"Reload file content and discard changes": "重新加载文件内容并放弃更改",
 	"Are you sure you want to read the source file again?":
 		"确定要重新读取源文件吗?",

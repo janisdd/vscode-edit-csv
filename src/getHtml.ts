@@ -526,10 +526,10 @@ export function createEditorHtml(webview: vscode.Webview, context: vscode.Extens
 					</vscode-button>
 					<div class="row-col-insert-btns">
 					
-						<vscode-button appearance="secondary" class="on-readonly-disable-btn" onclick="insertRowAbove()" title="Insert row above current row [ctrl+shift+alt+up, ctrl+shift+ins]">
+						<vscode-button appearance="secondary" class="on-readonly-disable-btn" onclick="insertRowAbove()" title="Insert row above current row [ctrl+shift+alt+up, ctrl+shift+ins]" data-i18n-title="Insert row above current row [ctrl+shift+alt+up, ctrl+shift+ins]">
 							<i class="fas fas fa-caret-up "></i>
 						</vscode-button>
-						<vscode-button appearance="secondary" class="on-readonly-disable-btn" onclick="insertRowBelow() " title="Insert row below current row [ctrl+shift+alt+down, ctrl+ins]">
+						<vscode-button appearance="secondary" class="on-readonly-disable-btn" onclick="insertRowBelow() " title="Insert row below current row [ctrl+shift+alt+down, ctrl+ins]" data-i18n-title="Insert row below current row [ctrl+shift+alt+down, ctrl+ins]">
 							<i class="fas fa-caret-down ad"></i>
 						</vscode-button>
 					</div>
@@ -539,10 +539,10 @@ export function createEditorHtml(webview: vscode.Webview, context: vscode.Extens
 						<span style="width: 5rem" data-i18n="Add column">Add column</span>
 					</vscode-button>
 					<div class="row-col-insert-btns">
-						<vscode-button appearance="secondary" class="on-readonly-disable-btn" onclick="insertColLeft()" title="Insert column left to current column [ctrl+shift+alt+left]">
+						<vscode-button appearance="secondary" class="on-readonly-disable-btn" onclick="insertColLeft()" title="Insert column left to current column [ctrl+shift+alt+left]" data-i18n-title="Insert column left to current column [ctrl+shift+alt+left]">
 							<i class="fas fas fa-caret-left"></i>
 						</vscode-button>
-						<vscode-button appearance="secondary" class="on-readonly-disable-btn" onclick="insertColRight()" title="Insert column right to current column [ctrl+shift+alt+right]">
+						<vscode-button appearance="secondary" class="on-readonly-disable-btn" onclick="insertColRight()" title="Insert column right to current column [ctrl+shift+alt+right]" data-i18n-title="Insert column right to current column [ctrl+shift+alt+right]">
 							<i class="fas fa-caret-right"></i>
 						</vscode-button>
 					</div>
