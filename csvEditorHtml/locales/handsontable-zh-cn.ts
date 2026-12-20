@@ -9,7 +9,7 @@
  * the `language` setting (see createTable in ui.ts)
  */
 const handsontableDictionary: Handsontable.I18n.LanguageDictionary = {
-	languageCode: "zh-cn",
+	languageCode: "zh-CN",
 
 	// context menu
 	"ContextMenu:items.insertRowAbove": "在上方插入行",

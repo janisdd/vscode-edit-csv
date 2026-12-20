@@ -604,7 +604,7 @@ function displayData(this: any, csvParseResult: ExtendedCsvParseResult | null, c
 		data: csvParseResult.data,
 		//the built-in handsontable texts (e.g. the context menu) are translated through the
 		//handsontable language dictionaries (see csvEditorHtml/locales/handsontable-zh-cn.ts)
-		language: getLanguage() === 'zh-cn' ? 'zh-cn' : 'en-US',
+		language: getLanguage() === 'zh-cn' ? 'zh-CN' : 'en-US',
 		readOnly: isReadonlyMode,
 		trimWhitespace: false,
 		rowHeaderWidth: getRowHeaderWidth(csvParseResult.data.length),
