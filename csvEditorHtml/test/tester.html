@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSV editor tests</title>
+    <script src="/node_modules/dayjs/dayjs.min.js"></script>
+    <script src="/node_modules/dayjs/plugin/customParseFormat.js"></script>
+    <script src="/thirdParty/big.js/big.min.js"></script>
+    <script src="/thirdParty/toFormat/toFormat.min.js"></script>
+    <script src="/thirdParty/regression/regression.min.js"></script>
+    <script src="/thirdParty/papaparse/papaparse.umd.js"></script>
+    <script src="/csvEditorHtml/i18n.ts"></script>
+    <script src="/csvEditorHtml/locales/zh-cn.ts"></script>
+    <script src="/csvEditorHtml/util.ts"></script>
+    <script src="/csvEditorHtml/io.ts"></script>
+    <script src="/csvEditorHtml/autoFill.ts"></script>
+    <script>
+      window.numbersStyleEnRadio = { checked: true }
+      toFormat(Big)
+      dayjs.extend(dayjs_plugin_customParseFormat)
+    </script>
+    <script src="/csvEditorHtml/test/init.ts"></script>
+  </head>
+  <body></body>
+</html>
