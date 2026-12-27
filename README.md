@@ -28,7 +28,7 @@ Execute the command `edit as csv` to open an editor for the current file.
 	- (during parsing) a row is also empty when it only contains `""`
 		- this can be problematic if you have only 1 column...
 
-- We try to retain quote information (default) but in *some cases* fields could get unquoted on save (see [Retain Quote Information Rules](##retain-quote-information-rules))
+- By default, the editor remembers which cells were quoted. See [Retain Quote Information Rules](#retain-quote-information-rules).
 
 - Comment row (rows starting with a comment) will only export the first cell
 	- if you accidentally added comment text to a cell other than the first cell you will notice it (color)
@@ -44,25 +44,15 @@ Execute the command `edit as csv` to open an editor for the current file.
 
 ## Retain Quote Information Rules
 
-during parsing information about the quotes are stored
+Use `csv-edit.retainQuoteInformation` to control how the editor preserves quotes when saving a CSV file.
 
-- quote information is only stored for columns
-- only the first non-comment, not empty row (no fields) is used to gather quote information
-- if the first row has less cells than other rows
-	- then missing entries are filled with `csv-edit.newColumnQuoteInformationIsQuoted` (default is not quoted)
-- manually added columns will get `csv-edit.newColumnQuoteInformationIsQuoted` quote information
-- moving columns will also "move" the quote information
-	- e.g. column 3 was quoted and is now column 1 then column 1 is quoted after moving
+- `full` (default) remembers whether each cell was quoted, so quoted and unquoted cells can coexist in the same column.
+- `determinedByColumns` uses the first non-empty, non-comment row to determine which columns to quote. If a cell in that row is quoted, the editor quotes the entire column.
+	- For columns missing from that row and columns you add later, `csv-edit.newColumnQuoteInformationIsQuoted` sets the default (`false`).
+	- When you move a column, its quote information moves with it.
+- `none` ignores the original quotes and removes unnecessary quotes on save.
 
-
-Implications of this
-
-- columns with mixed cells (quoted and not quoted fields) will get homogeneously quoted
-
-
-This can be turned off by setting `csv-edit.retainQuoteInformation` to `false`
-In this case all unnecessary quotes are removed
-
+In all three modes, the editor can still add quotes when required by the CSV format or other settings such as `csv-edit.quoteAllFields`.
 
 ## How this extension works
 
