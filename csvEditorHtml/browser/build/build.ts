@@ -518,7 +518,7 @@ function checkAndAddCssFilePath(cssFileName: string, fullCssLinkSourcePath: stri
 }
 
 function checkAndAddJsFilePath(jsFileName: string, fullJsLinkSourcePath: string) {
-	if (cssLinkPathNames.has(jsFileName)) {
+	if (jsScriptPathNames.has(jsFileName)) {
 
 		const otherFile = jsScriptPathNames.get(jsFileName)
 		//we already got this file name... throw
@@ -532,7 +532,7 @@ function checkAndAddJsFilePath(jsFileName: string, fullJsLinkSourcePath: string)
 }
 
 function checkAndAddImgFilePath(imgFileName: string, fullImgLinkSourcePath: string) {
-	if (cssLinkPathNames.has(imgFileName)) {
+	if (imgPathNames.has(imgFileName)) {
 
 		const otherFile = imgPathNames.get(imgFileName)
 		//we already got this file name... throw
